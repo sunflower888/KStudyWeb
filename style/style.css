@@ -1,4 +1,7 @@
+/*확인: ✅, 애매한거: ⭐, 보관해둔 코드: 📦*/
+
 /* -- 빼면 안됨 */
+/* :root = <html> */
 :root {
   --textColor: #333333;
   --background: white;
@@ -9,6 +12,7 @@
   --nav-color: rgb(181, 222, 198);
   --count-font: #333333;
   --check-color: rgb(119, 154, 235);
+  --wrong-color: pink;
 }
 
 :root.dark {
@@ -21,6 +25,7 @@
   --nav-color: rgb(55, 55, 55);
   --count-font: rgb(101, 101, 101);
   --check-color: rgb(61, 65, 83);
+  --wrong-color: rgb(103, 61, 68);
 }
 
 body {
@@ -45,6 +50,11 @@ div {
   color: var(--textColor);
   font-weight: 500;
   text-align: center;
+  cursor: pointer;
+}
+
+.no.wrong {
+  background: var(--wrong-color);
 }
 
 .en {
@@ -104,37 +114,34 @@ div {
   background-color: var(--nav-font);
 }
 
+/* .check:checked {
+  background-color: var(--check-color);
+} */
+
 .check {
   appearance: none;
 
   width: 60px;
   height: 60px;
+
   position: absolute;
-  right: 40px;
-  bottom: 70px;
+
   background-color: var(--check-color);
   border-radius: 5px;
   border: solid 2px var(--check-color);
 
   cursor: pointer;
 }
-/* .check:checked {
-  background-color: var(--check-color);
-} */
 
-.check2 {
-  appearance: none;
+/* class가 check이면서 동시에 check1인 요소*/
+.check.check1 {
+  right: 40px;
+  bottom: 70px;
+}
 
-  width: 60px;
-  height: 60px;
-  position: absolute;
+.check.check2 {
   left: 40px;
   bottom: 170px;
-  background-color: var(--check-color);
-  border-radius: 5px;
-  border: solid 2px var(--check-color);
-
-  cursor: pointer;
 }
 
 .nav-nextBtn {
@@ -236,4 +243,24 @@ div {
 
 .hide-text {
   color: transparent;
+}
+
+.allBtn,
+.wrongBtn {
+  width: 80px;
+  height: 30px;
+
+  margin-left: 10px;
+  margin-right: 5px;
+  margin-top: 15px;
+  float: right; /*⭐*/
+
+  font-weight: 600;
+  color: var(--nav-font);
+
+  background-color: var(--nav-color);
+  border-radius: 5px;
+  border: solid 1px var(--nav-color);
+
+  cursor: pointer;
 }
